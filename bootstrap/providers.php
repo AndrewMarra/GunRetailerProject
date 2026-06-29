@@ -1,0 +1,13 @@
+<?php
+
+use App\Modules\Accounts\AccountsServiceProvider;
+use App\Modules\Catalog\CatalogServiceProvider;
+use App\Providers\AppServiceProvider;
+
+return [
+    AppServiceProvider::class,
+
+    // Bundles / team-owned modules.
+    CatalogServiceProvider::class,
+    AccountsServiceProvider::class,
+];
