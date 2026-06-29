@@ -20,6 +20,11 @@ const user = computed(() => page.props.auth?.user);
                     <template v-if="user">
                         <Link :href="route('dashboard')" class="rounded px-2 py-1 hover:bg-gray-100">Dashboard</Link>
                         <Link :href="route('account.edit')" class="rounded px-2 py-1 hover:bg-gray-100">Account</Link>
+                        <a
+                            v-if="user.is_admin"
+                            :href="route('compliance.ffl-dealers.index')"
+                            class="rounded px-2 py-1 hover:bg-gray-100"
+                        >Compliance</a>
                         <Link :href="route('profile.edit')" class="rounded px-2 py-1 hover:bg-gray-100">{{ user.name }}</Link>
                     </template>
                     <template v-else>

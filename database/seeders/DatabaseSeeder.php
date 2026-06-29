@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Modules\Accounts\Models\CustomerProfile;
 use App\Modules\Catalog\Database\Seeders\CatalogSeeder;
+use App\Modules\Compliance\Models\FflDealer;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -33,6 +34,9 @@ class DatabaseSeeder extends Seeder
         CustomerProfile::factory()->verified()->for($test)->create([
             'newsletter_opt_in' => true,
         ]);
+
+        // Compliance directory for the jQuery DataTables admin page.
+        FflDealer::factory()->count(60)->create();
 
         $this->call(CatalogSeeder::class);
     }
