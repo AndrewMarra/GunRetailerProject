@@ -34,6 +34,14 @@ const cartCount = computed(() => page.props.cart?.count ?? 0);
                             class="rounded px-2 py-1 hover:bg-gray-100"
                         >Compliance</a>
                         <Link :href="route('profile.edit')" class="rounded px-2 py-1 hover:bg-gray-100">{{ user.name }}</Link>
+                        <Link
+                            :href="route('logout')"
+                            method="post"
+                            as="button"
+                            class="rounded px-2 py-1 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                        >
+                            Log out
+                        </Link>
                     </template>
                     <template v-else>
                         <Link :href="route('login')" class="rounded px-2 py-1 hover:bg-gray-100">Log in</Link>

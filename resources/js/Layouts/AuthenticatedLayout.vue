@@ -39,6 +39,24 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Dashboard
                                 </NavLink>
+                                <NavLink
+                                    :href="route('catalog.index')"
+                                    :active="route().current('catalog.*')"
+                                >
+                                    Shop
+                                </NavLink>
+                                <NavLink
+                                    :href="route('orders.index')"
+                                    :active="route().current('orders.*')"
+                                >
+                                    Orders
+                                </NavLink>
+                                <NavLink
+                                    :href="route('account.edit')"
+                                    :active="route().current('account.*')"
+                                >
+                                    Account
+                                </NavLink>
                             </div>
                         </div>
 
@@ -145,6 +163,24 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('dashboard')"
                         >
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('catalog.index')"
+                            :active="route().current('catalog.*')"
+                        >
+                            Shop
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('orders.index')"
+                            :active="route().current('orders.*')"
+                        >
+                            Orders
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('account.edit')"
+                            :active="route().current('account.*')"
+                        >
+                            Account
                         </ResponsiveNavLink>
                     </div>
 
