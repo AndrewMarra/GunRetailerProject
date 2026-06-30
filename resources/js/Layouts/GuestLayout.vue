@@ -1,16 +1,13 @@
 <script setup>
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
     <div class="flex min-h-screen flex-col items-center bg-gray-100 pt-6 sm:justify-center sm:pt-0">
-        <div>
-            <Link href="/" class="flex flex-col items-center gap-2">
-                <ApplicationLogo class="h-16 w-16 fill-current text-gray-500" />
-                <span class="text-2xl font-black tracking-tight text-gray-800">Armory</span>
-            </Link>
-        </div>
+        <Link href="/" class="flex items-center gap-2">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-gray-900 font-mono text-2xl font-bold text-white">A</span>
+            <span class="text-2xl font-black tracking-tight text-gray-800">Armory</span>
+        </Link>
 
         <div class="mt-6 w-full overflow-hidden bg-white px-6 py-4 shadow-md sm:max-w-md sm:rounded-lg">
             <slot />
