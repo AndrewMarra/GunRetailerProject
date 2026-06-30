@@ -1,7 +1,7 @@
 <script setup>
 import ProductCard from '@/Components/ProductCard.vue';
 import StorefrontLayout from '@/Layouts/StorefrontLayout.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -44,6 +44,12 @@ const specs = computed(() => {
     }
     return rows.filter(([, v]) => v !== null && v !== undefined && v !== '');
 });
+
+const cartForm = useForm({ product_id: props.product.id, quantity: 1 });
+
+function addToCart() {
+    cartForm.post(route('cart.store'), { preserveScroll: true });
+}
 </script>
 
 <template>
@@ -103,10 +109,11 @@ const specs = computed(() => {
 
                 <button
                     type="button"
-                    :disabled="!product.in_stock"
+                    :disabled="!product.in_stock || cartForm.processing"
+                    @click="addToCart"
                     class="mt-6 w-full rounded-xl bg-gray-900 px-6 py-3 font-semibold text-white transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:bg-gray-300 sm:w-auto"
                 >
-                    {{ product.in_stock ? 'Add to cart' : 'Notify me' }}
+                    {{ product.in_stock ? (cartForm.processing ? 'Adding…' : 'Add to cart') : 'Notify me' }}
                 </button>
 
                 <dl class="mt-8 divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">

@@ -5,7 +5,9 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Modules\Accounts\Models\CustomerProfile;
 use App\Modules\Catalog\Database\Seeders\CatalogSeeder;
+use App\Modules\Catalog\Models\Product;
 use App\Modules\Compliance\Models\FflDealer;
+use App\Modules\Orders\Models\Order;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -39,5 +41,26 @@ class DatabaseSeeder extends Seeder
         FflDealer::factory()->count(60)->create();
 
         $this->call(CatalogSeeder::class);
+
+        // Sample order history for the test user so the Orders (TanStack) table has data.
+        $products = Product::query()->inRandomOrder()->take(20)->get();
+        Order::factory()->count(5)->for($test)->create()->each(function (Order $order) use ($products) {
+            $subtotal = 0;
+            foreach ($products->random(random_int(1, 3)) as $product) {
+                $qty = random_int(1, 3);
+                $lineTotal = round((float) $product->price * $qty, 2);
+                $subtotal += $lineTotal;
+                $order->items()->create([
+                    'product_id' => $product->id,
+                    'product_name' => $product->name,
+                    'sku' => $product->sku,
+                    'unit_price' => $product->price,
+                    'quantity' => $qty,
+                    'line_total' => $lineTotal,
+                ]);
+            }
+            $tax = round($subtotal * 0.0825, 2);
+            $order->update(['subtotal' => $subtotal, 'tax' => $tax, 'total' => round($subtotal + $tax, 2)]);
+        });
     }
 }

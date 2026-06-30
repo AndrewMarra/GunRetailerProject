@@ -4,6 +4,7 @@ import { computed } from 'vue';
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user);
+const cartCount = computed(() => page.props.cart?.count ?? 0);
 </script>
 
 <template>
@@ -17,8 +18,15 @@ const user = computed(() => page.props.auth?.user);
 
                 <nav class="flex items-center gap-1 text-sm font-medium sm:gap-4">
                     <Link :href="route('catalog.index')" class="rounded px-2 py-1 hover:bg-gray-100">Shop</Link>
+                    <Link :href="route('cart.index')" class="relative rounded px-2 py-1 hover:bg-gray-100">
+                        Cart
+                        <span
+                            v-if="cartCount"
+                            class="ml-0.5 rounded-full bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold text-white"
+                        >{{ cartCount }}</span>
+                    </Link>
                     <template v-if="user">
-                        <Link :href="route('dashboard')" class="rounded px-2 py-1 hover:bg-gray-100">Dashboard</Link>
+                        <Link :href="route('orders.index')" class="rounded px-2 py-1 hover:bg-gray-100">Orders</Link>
                         <Link :href="route('account.edit')" class="rounded px-2 py-1 hover:bg-gray-100">Account</Link>
                         <a
                             v-if="user.is_admin"
